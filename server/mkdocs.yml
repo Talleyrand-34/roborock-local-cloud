@@ -1,0 +1,71 @@
+site_name: Roborock Local Server
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Inter
+    code: Roboto Mono
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+    - toc.follow
+    - search.suggest
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Support This Project: support.md
+  - Getting Started:
+    - Installation: installation.md
+    - Home Assistant: home_assistant.md
+    - Cloudflare Setup: cloudflare_setup.md
+    - Onboarding: onboarding.md
+    - Updating: updating.md
+  - Integrations:
+    - Mobile App Options: roborock_app.md
+    - Camera (Live Video): camera.md
+  - Reference:
+    - Log Retention: logging.md
+    - Last-Known State: last_known_state.md
+    - Known Limitations: known_limitations.md
+    - Schedule Support (Experimental): schedules.md
+    - Scene Validity Reports: scene_validity.md
+    - Tested Vacuums: tested_vacuums.md
+    - Compatibility Report Details: compatibility_reports.md
+    - Reverse Proxy: reverse_proxy.md
+    - Custom MQTT: custom_mqtt.md
+    - Custom Certificate Management: custom_cert_management.md
+    - Technical Writeup: technical_writeup.md

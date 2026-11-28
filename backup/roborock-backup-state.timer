@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up the state of the Roborock stack every night
+
+[Timer]
+OnCalendar=*-*-* 04:30:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

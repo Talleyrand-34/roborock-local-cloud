@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    name: the server tree
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --extra dev
+      - name: Test
+        run: uv run pytest -q
+
+  scripts:
+    name: the shell scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax
+        run: |
+          for f in cloud/*.sh map/*.sh; do
+            echo "== $f"
+            sh -n "$f"
+          done
+      - name: ShellCheck
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck
+          shellcheck -S warning cloud/*.sh map/*.sh
+
+  secrets:
+    name: no secrets in the tree
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for credentials
+        run: |
+          # the example files must not carry anything that looks real
+          ! grep -rInE "pbkdf2_sha256\\\$[0-9]+\\\$[A-Za-z0-9+/]{16,}" \
+              --exclude-dir=.git --exclude-dir=.venv . \
+            || (echo "a password hash is in the tree" && exit 1)
+          ! grep -rInE "(CF_Token|CLOUDFLARE_API_TOKEN)=[A-Za-z0-9_-]{20,}" \
+              --exclude-dir=.git --exclude-dir=.venv . \
+            || (echo "a Cloudflare token is in the tree" && exit 1)

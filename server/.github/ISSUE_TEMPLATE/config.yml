@@ -1,0 +1,7 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Tested vacuums
+    url: https://github.com/Python-roborock/local_roborock_server/blob/main/docs/tested_vacuums.md
+    about: >-
+      Check reported models, firmware versions, and certificate results before
+      submitting a compatibility report.

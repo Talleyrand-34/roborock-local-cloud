@@ -1,0 +1,15 @@
+[Unit]
+Description=Back up the state of the Roborock stack
+After=roborock-local-server.service
+Wants=roborock-local-server.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/roborock-backup-state.sh
+# The archive holds the account tokens and the device keys: root only.
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/roborock-cloud/backups

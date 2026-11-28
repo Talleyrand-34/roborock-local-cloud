@@ -1,0 +1,25 @@
+# NOTICE
+
+This repository contains **third-party code** that is vendored, not ours.
+
+## `server/` — the Roborock Local Server
+
+`server/` is a snapshot of
+
+> **Python-roborock/local_roborock_server** — <https://github.com/Python-roborock/local_roborock_server>
+> Copyright (c) 2026 Luke Lashley — MIT License
+
+It is vendored so that the deployment is **reproducible**: the upstream
+project ships no tags, so "1.2.1" says nothing about what is running, and
+its `main` moves several times a week. See [`server/VENDORED.md`](server/VENDORED.md)
+for the pinned commit, how to update it, and what we changed.
+
+The upstream `LICENSE` file is kept in place at `server/LICENSE`. Our own
+code — the deploy scripts, the map server, the Home Assistant platform and
+the documentation — is MIT licensed by this repository's `LICENSE`.
+
+## Runtime dependencies
+
+The server pulls its dependencies from PyPI: `aiohttp`, `cryptography`,
+`fastapi`, `gmpy2`, `Pillow`, `pycryptodome`, `python-roborock`,
+`python-multipart` and `uvicorn`. Their licenses are theirs.

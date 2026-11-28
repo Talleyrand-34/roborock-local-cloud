@@ -1,0 +1,26 @@
+# The vendored server tree
+server/.venv/
+server/.pytest_cache/
+server/config.toml
+server/data/
+server/secrets/
+server/**/__pycache__/
+server/**/*.pyc
+
+# Local deployment files
+cloud/config.toml
+cloud/data/
+cloud/secrets/
+cloud/*.crt
+cloud/*.key
+cloud/*.pem
+map/config.json
+map/maps/
+map/__pycache__/
+map/venv/
+
+# Editors and OS
+.DS_Store
+*.swp
+.idea/
+.vscode/

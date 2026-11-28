@@ -1,0 +1,36 @@
+{
+  "_comment": [
+    "The account data the Roborock library needs. Copy this file to the",
+    "server as config.json, fill it in from your own account, and keep it",
+    "readable only by the service account: it holds the account tokens.",
+    "",
+    "username  the account e-mail",
+    "base_url  the API base of the stack the account talks to",
+    "user_data the rriot block of the account (rriot.u, rriot.k, rriot.s)",
+    "home_data the device list of the account",
+    "duid      the device id of the vacuum",
+    "local_key the per-device local key the stack minted",
+    "product_id the product id of the vacuum"
+  ],
+  "username": "you@example.com",
+  "base_url": "https://api-vacuum.example.com:555",
+  "user_data": {
+    "rriot": {
+      "u": "RR-ACCOUNT-UID",
+      "k": "RR-ACCOUNT-KEY",
+      "s": "RR-ACCOUNT-SECRET"
+    },
+    "tuya_device_state": 2,
+    "rr_privacy_agreed": true
+  },
+  "home_data": {
+    "id": 1,
+    "name": "Local Home",
+    "products": [],
+    "devices": [],
+    "rooms": []
+  },
+  "duid": "0000000000000",
+  "local_key": "0000000000000000",
+  "product_id": "0000000000000000"
+}
