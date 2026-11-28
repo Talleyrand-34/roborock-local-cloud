@@ -28,7 +28,9 @@ sleep 5
 systemctl is-active roborock-exporter.service"
 
 echo "==> the first collection"
-ssh -i "$KEY" "root@$HOST" "/usr/bin/python3 /usr/local/bin/roborock-collector.py --once | head -12"
+# Ask the running service, not the script: the unit may carry the names
+# of your stack and your map server in its environment.
+ssh -i "$KEY" "root@$HOST" "curl -s --max-time 30 http://127.0.0.1:$PORT/metrics | grep -v '^#' | head -12"
 
 echo "==> done. The metrics are on http://$HOST:$PORT/metrics"
 echo "    add the scrape to the alloy config:"
