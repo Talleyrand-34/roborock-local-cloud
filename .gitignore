@@ -1,3 +1,7 @@
+# Python bytecode (the CI compiles the scripts)
+__pycache__/
+*.pyc
+
 # The vendored server tree
 server/.venv/
 server/.pytest_cache/
