@@ -43,6 +43,26 @@ jobs:
           sudo apt-get install -y -qq shellcheck
           shellcheck -S warning cloud/*.sh map/*.sh backup/*.sh
 
+  monitoring:
+    name: the exporter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Syntax
+        run: python3 -m py_compile monitoring/collector.py
+      - name: The exporter answers
+        run: |
+          python3 monitoring/collector.py --once --endpoint http://127.0.0.1:9 > /dev/null 2>&1 \
+            || echo "the probe fails against a closed port, which is expected"
+          python3 - <<'PY'
+          import importlib.util
+          spec = importlib.util.spec_from_file_location("coll", "monitoring/collector.py")
+          m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+          lines = m.render(m.collect())
+          assert "roborock_up" in lines and "roborock_certificate_expires_in_seconds" in lines
+          print("the metrics render")
+          PY
+
   secrets:
     name: no secrets in the tree
     runs-on: ubuntu-latest

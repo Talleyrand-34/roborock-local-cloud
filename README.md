@@ -39,6 +39,7 @@ reproducible. See [`server/VENDORED.md`](server/VENDORED.md).
 | [`cloud/`](cloud/) | the deploy scripts: fetch the tree, install the certificate, write `config.toml`, install the systemd unit |
 | [`map/`](map/) | our own map server, and the Home Assistant image platform that mirrors it |
 | [`backup/`](backup/) | the nightly backup of the stack's state — the difference between "the robot comes back" and "the robot has to be re-onboarded by hand" |
+| [`monitoring/`](monitoring/) | an exporter that watches the stack, the broker, the robot and **the certificate expiry** — the deadline that takes the vacuum offline |
 | [`docs/decloud.md`](docs/decloud.md) | how a vacuum gets off the vendor cloud, and what it takes |
 
 The **structure of the server itself** — the modules, the route table, the
