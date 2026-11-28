@@ -16,7 +16,7 @@ KEY="${1:?usage: deploy-ha-image-platform.sh <ssh-key> <pve-host> <map-server-ur
 HOST="${2:?usage: deploy-ha-image-platform.sh <ssh-key> <pve-host> <map-server-url> [vm-id]}"
 MAP_SERVER="${3:?usage: deploy-ha-image-platform.sh <ssh-key> <pve-host> <map-server-url> [vm-id]}"
 VMID="${4:-108}"
-HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+HERE="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
 
 PAYLOAD="$(mktemp -d)"
 trap 'rm -rf "$PAYLOAD"' EXIT

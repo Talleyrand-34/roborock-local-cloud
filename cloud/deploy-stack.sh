@@ -28,13 +28,27 @@ FQDN="${2:?usage: deploy-stack.sh <host> <stack-fqdn> <cert.crt> <cert.key>}"
 CERT="${3:?usage: deploy-stack.sh <host> <stack-fqdn> <cert.crt> <cert.key>}"
 KEY="${4:?usage: deploy-stack.sh <host> <stack-fqdn> <cert.crt> <cert.key>}"
 REPO="https://github.com/Python-roborock/local_roborock_server.git"
-PIN="32608dd84a7d9839c267e991b6c7d0ac7acbadff"
+PIN="1d437e2740f0dd379d67a316e1a5e0aefcc199e8"
 DIR=/opt/local_roborock_server
 VENDORED="$(cd "$(dirname "$0")/../server" 2>/dev/null && pwd || true)"
 
 case "$FQDN" in
     api-*) ;;
     *) echo "the stack fqdn has to start with api- (got $FQDN)" >&2; exit 1 ;;
+esac
+
+# This script installs the stack on the machine it runs on: it writes
+# /etc/systemd/system and restarts the service. The host argument says which
+# machine you think you are on, and it stops you if you are not.
+LOCAL="$(hostname -s 2>/dev/null || hostname)"
+case "$HOST" in
+    "$LOCAL" | localhost | 127.0.0.1) ;;
+    *)
+        echo "this script installs the stack on the machine it runs on" >&2
+        echo "you asked for $HOST but this is $LOCAL" >&2
+        echo "run it on $HOST, or copy the tree and the certificate there first" >&2
+        exit 1
+        ;;
 esac
 
 echo "==> fetching the stack"

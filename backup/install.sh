@@ -6,7 +6,7 @@ set -eu
 
 HOST="${1:?usage: install.sh <host> [ssh-key]}"
 KEY="${2:-$HOME/.ssh/localinfra}"
-HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+HERE="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
 
 echo "==> copying the backup script"
 scp -i "$KEY" "$HERE/backup-state.sh" "root@$HOST:/usr/local/bin/roborock-backup-state.sh"

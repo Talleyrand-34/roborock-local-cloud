@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Syntax
         run: |
-          for f in cloud/*.sh map/*.sh; do
+          for f in cloud/*.sh map/*.sh backup/*.sh; do
             echo "== $f"
             sh -n "$f"
           done
@@ -41,7 +41,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq shellcheck
-          shellcheck -S warning cloud/*.sh map/*.sh
+          shellcheck -S warning cloud/*.sh map/*.sh backup/*.sh
 
   secrets:
     name: no secrets in the tree
