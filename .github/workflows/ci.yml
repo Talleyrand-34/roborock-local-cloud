@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Syntax
         run: |
-          for f in cloud/*.sh map/*.sh backup/*.sh; do
+          for f in cloud/*.sh map/*.sh backup/*.sh monitoring/*.sh; do
             echo "== $f"
             sh -n "$f"
           done
@@ -41,7 +41,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq shellcheck
-          shellcheck -S warning cloud/*.sh map/*.sh backup/*.sh
+          shellcheck -S warning cloud/*.sh map/*.sh backup/*.sh monitoring/*.sh
 
   monitoring:
     name: the exporter

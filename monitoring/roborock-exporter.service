@@ -1,0 +1,21 @@
+[Unit]
+Description=Roborock exporter - the vacuum's own cloud as Prometheus metrics
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/roborock-collector.py --listen 0.0.0.0:9995
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+# Nothing is written: the exporter only serves /metrics. Do not add a
+# ReadWritePaths entry for a directory under /run - it is a tmpfs, it is
+# empty after every reboot, and a ReadWritePaths path that does not exist
+# makes the unit fail with 226/NAMESPACE.
+
+[Install]
+WantedBy=multi-user.target
