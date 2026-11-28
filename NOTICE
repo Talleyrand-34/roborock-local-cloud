@@ -1,10 +1,16 @@
 # NOTICE
 
-This repository contains **third-party code** that is vendored, not ours.
+This repository contains **third-party code** that is vendored, not ours,
+and it is licensed differently from the rest.
 
-## `server/` — the Roborock Local Server
+## The license split
 
-`server/` is a snapshot of
+| What | Where | License |
+|---|---|---|
+| **our code** — the deploy scripts, the map server, the Home Assistant platform, the exporter, the documentation | `cloud/`, `map/`, `backup/`, `monitoring/`, `docs/` | **AGPL-3.0** — the [`LICENSE`](LICENSE) file at the root |
+| **the vendored upstream tree** | `server/` | **MIT** — © 2026 Luke Lashley, the [`server/LICENSE`](server/LICENSE) file |
+
+The two coexist in one repository. `server/` is a **snapshot** of
 
 > **Python-roborock/local_roborock_server** — <https://github.com/Python-roborock/local_roborock_server>
 > Copyright (c) 2026 Luke Lashley — MIT License
@@ -14,9 +20,24 @@ project ships no tags, so "1.2.1" says nothing about what is running, and
 its `main` moves several times a week. See [`server/VENDORED.md`](server/VENDORED.md)
 for the pinned commit, how to update it, and what we changed.
 
-The upstream `LICENSE` file is kept in place at `server/LICENSE`. Our own
-code — the deploy scripts, the map server, the Home Assistant platform and
-the documentation — is MIT licensed by this repository's `LICENSE`.
+The upstream's own `LICENSE` and `README.md` are kept as they are, inside
+`server/`. **Nothing in `server/` is relicensed** — our copy of the MIT
+license stays MIT, and the files we wrote there are marked as ours in
+`server/VENDORED.md`.
+
+## Copyright
+
+The code in this repository that is not part of `server/` is
+Copyright (c) 2026 Rodrigo Dantes Gonzalez Mantuano and is licensed under
+the GNU Affero General Public License, version 3.
+
+## Why AGPL
+
+This is a server: it listens on a port, and the people who use it are on
+the other side of a network. The AGPL is the license that says that a
+modified version offered over a network must offer its source too. For a
+project whose whole point is to run someone's own vacuum on their own
+hardware, that is the license that fits.
 
 ## Runtime dependencies
 

@@ -503,7 +503,7 @@ Three things have to line up, and the robot is strict about all of them:
 | Upstream | <https://github.com/Python-roborock/local_roborock_server> |
 | Pinned commit | `1d437e2740f0dd379d67a316e1a5e0aefcc199e8` (2026-11-28) |
 | Python | `>=3.11,<3.14` |
-| License | MIT — © 2026 Luke Lashley |
+| License | MIT — © 2026 Luke Lashley (the upstream package; this file and the one-line patch to `config.py` are ours) |
 | Dependencies | `aiohttp`, `cryptography`, `fastapi`, `gmpy2`, `Pillow`, `pycryptodome`, `python-roborock==4.20.0`, `python-multipart`, `uvicorn` |
 
 `gmpy2` is not optional decoration — it is what makes the RSA modulus

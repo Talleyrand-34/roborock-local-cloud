@@ -235,5 +235,13 @@ request.
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). The `server/` tree is
-upstream's work (MIT, © 2026 Luke Lashley) and is vendored, not forked.
+**AGPL-3.0** — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+
+The `server/` tree is upstream's work (MIT, © 2026 Luke Lashley) and is
+vendored, not forked: **nothing in `server/` is relicensed**, and its MIT
+license stays where it is. Everything else — the deploy scripts, the map
+server, the Home Assistant platform, the exporter and the documentation —
+is ours, under the AGPL.
+
+The AGPL is the license that fits a server: it says that a modified version
+offered over a network has to offer its source too.

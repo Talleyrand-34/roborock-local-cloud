@@ -61,7 +61,8 @@ The first public shape of this project.
 
 ### The repository
 
-* `LICENSE` (MIT), `NOTICE` (attribution for the vendored upstream),
+* `LICENSE` (AGPL-3.0 for our code), `NOTICE` (the license split: ours is
+  AGPL, the vendored `server/` tree stays MIT),
   `CONTRIBUTING.md`, `SECURITY.md`, `.gitignore` and a GitHub Actions
   workflow that runs the upstream test suite, `shellcheck` over the scripts
   and a scan for credentials in the tree.
